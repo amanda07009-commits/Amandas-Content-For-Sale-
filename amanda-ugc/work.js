@@ -22,7 +22,7 @@ const STYLES = [
   { id: 'tour', name: 'Walk-through tour', length: '30 to 60 sec', line: 'A full look around, from the front door to the best spot, in the order a visitor would find it.', best: 'Villas, restaurants, spas, shops',
     voice: true, src: 'media/ginas-tour.mp4', loop: 'media/ginas-tour-loop.mp4', poster: 'media/ginas-tour.jpg', cover: 'media/cover-pool.jpg', focus: '50% 65%' },
   { id: 'pov', name: 'POV', length: '10 to 20 sec', line: 'Filmed through the viewer’s eyes, so they feel like they’re already there.', best: 'Experiences, food, stays, products',
-    src: 'media/cinnamor.mp4', loop: 'media/cinnamor-loop.mp4', poster: 'media/cinnamor.jpg', cover: 'media/cover-pov.jpg', focus: '50% 45%' },
+    src: 'media/cinnamor.mp4', loop: 'media/cinnamor-loop.mp4', poster: 'media/cinnamor.jpg', cover: 'media/cover-pov.jpg', focus: '50% 55%' },
   { id: 'food', name: 'Food close-ups', length: '10 to 20 sec', line: 'Steam, sauce and the first bite, cut quickly and kept close.', best: 'Restaurants, cafés, food brands',
     src: 'media/amoy.mp4', loop: 'media/amoy-loop.mp4', poster: 'media/amoy.jpg', cover: 'media/cover-food.jpg' },
   { id: 'day', name: 'Come with me', length: '30 to 90 sec', line: 'The whole experience from start to finish, as if you came along.', best: 'Experiences, food, travel apps',
