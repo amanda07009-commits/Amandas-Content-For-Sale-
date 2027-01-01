@@ -78,7 +78,7 @@ const PROJECTS = [
     frames: [{ src: 'media/waterfall-hike.mp4', loop: 'media/waterfall-hike-loop.mp4', poster: 'media/waterfall-hike.jpg', shape: 'reel', alt: 'Tall waterfalls in the jungle' }] },
   { id: 'amoy-review', name: 'Amoy Chinese restaurant review', type: 'Food', place: 'Bali', line: 'Every dish, tasted and talked through', styles: ['day', 'food'], voice: true,
     text: 'An honest review in just under two minutes: a look around the restaurant, then my thoughts on each dish as I try it.',
-    frames: [{ src: 'media/amoy-review.mp4', loop: 'media/amoy-review-loop.mp4', poster: 'media/amoy-review.jpg', shape: 'reel', alt: 'Amanda holding up a basket of dumplings at Amoy' }] }
+    frames: [{ src: 'media/amoy-review.mp4', loop: 'media/amoy-review-loop.mp4', poster: 'media/amoy-review.jpg', shape: 'reel', alt: 'The Amoy sign outside the restaurant' }] }
 ];
 
 const WAYS = [
