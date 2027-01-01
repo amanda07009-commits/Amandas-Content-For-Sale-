@@ -59,7 +59,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 #tray{position:fixed;z-index:6;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:18px;background:#fff;border-radius:99px;padding:8px 8px 8px 24px;font-weight:600;white-space:nowrap;box-shadow:0 8px 34px #3D1D2E40}
 
 .one{display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;padding-top:36px}.one h1{font-size:clamp(42px,5vw,66px);margin:10px 0 16px}.one .lead{max-width:36ch}.one h2{font-size:32px;margin:38px 0 18px}
-.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-bottom:34px}.minis>div{display:flex;flex-direction:column;align-items:flex-start}.minis p{margin:8px 0 14px;color:var(--soft)}.minis .add{margin-top:auto}.one .acts{margin:0}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-bottom:34px}.minis>:only-child{grid-column:1/-1}.minis>div{display:flex;flex-direction:column;align-items:flex-start}.minis p{margin:8px 0 14px;color:var(--soft)}.minis .add{margin-top:auto}.one .acts{margin:0}
 .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;padding:0 var(--gut) 90px}.more button{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--blush)}
 
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#fff;color:var(--ink);overflow:hidden}
