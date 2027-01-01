@@ -25,9 +25,9 @@ const STYLES = [
     art: 'pov', crop: '0 0 900 1600' },
   { id: 'food', name: 'Food close-ups', length: '10 to 20 sec', line: 'Steam, sauce and the first bite, cut quickly and kept close.', best: 'Restaurants, cafés, food brands',
     src: 'media/amoy.mp4', loop: 'media/amoy-loop.mp4', poster: 'media/amoy.jpg', cover: 'media/cover-food.jpg' },
-  { id: 'talk', name: 'Talking to camera', length: '20 to 45 sec', line: 'An honest first impression, said the way I’d tell a friend.', best: 'Products, apps, new openings',
-    hook: 'Three things I didn’t expect', art: 'talk', crop: '0 0 900 1600' },
-  { id: 'day', name: 'Come with me', length: '30 to 60 sec', line: 'The whole experience from start to finish, as if you came along.', best: 'Experiences, food, travel apps',
+  { id: 'talk', name: 'Honest review', length: '30 sec to 2 min', line: 'I try it and tell you what I really think, in a voiceover or to camera.', best: 'Restaurants, products, apps, new openings',
+    voice: true, src: 'media/amoy-review.mp4', loop: 'media/amoy-review-loop.mp4', poster: 'media/amoy-review.jpg', cover: 'media/amoy-review.jpg' },
+  { id: 'day', name: 'Come with me', length: '30 to 90 sec', line: 'The whole experience from start to finish, as if you came along.', best: 'Experiences, food, travel apps',
     voice: true, src: 'media/sunrise-hike.mp4', loop: 'media/sunrise-hike-loop.mp4', poster: 'media/sunrise-hike.jpg', cover: 'media/sunrise-hike.jpg', focus: '50% 70%' },
   { id: 'broll', name: 'Quiet b-roll', length: '5 to 15 sec clips', line: 'Calm, unspoken footage your team can caption and reuse.', best: 'Any brand, for ads, websites and posts',
     src: 'media/pool-villa.mp4', loop: 'media/quiet-broll-loop.mp4', poster: 'media/quiet-broll.jpg', cover: 'media/cover-broll.jpg' }
@@ -76,7 +76,7 @@ const PROJECTS = [
   { id: 'waterfall-hike', name: 'Sekumpul waterfall hike', type: 'Experiences', place: 'Bali', line: 'The trail and the payoff', styles: ['day'], voice: true,
     text: 'The drive, the river crossings and the falls at the end, told as one story.',
     frames: [{ src: 'media/waterfall-hike.mp4', loop: 'media/waterfall-hike-loop.mp4', poster: 'media/waterfall-hike.jpg', shape: 'reel', alt: 'Tall waterfalls in the jungle' }] },
-  { id: 'amoy-review', name: 'Amoy Chinese restaurant review', type: 'Food', place: 'Bali', line: 'Every dish, tasted and talked through', styles: ['day', 'food'], voice: true,
+  { id: 'amoy-review', name: 'Amoy Chinese restaurant review', type: 'Food', place: 'Bali', line: 'Every dish, tasted and talked through', styles: ['talk', 'food'], voice: true,
     text: 'An honest review in just under two minutes: a look around the restaurant, then my thoughts on each dish as I try it.',
     frames: [{ src: 'media/amoy-review.mp4', loop: 'media/amoy-review-loop.mp4', poster: 'media/amoy-review.jpg', shape: 'reel', alt: 'The Amoy sign outside the restaurant' }] }
 ];
