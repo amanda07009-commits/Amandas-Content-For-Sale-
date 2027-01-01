@@ -36,9 +36,9 @@ const STYLES = [
    loop: short silent preview. voice: true tells visitors to turn their sound on. */
 /* The three videos at the top of the page: a style id or a project id, left to right. */
 const OPENING = [
-  { project: 'herbal-workshop', cover: 'media/cover-workshop.jpg' },
   { style: 'broll' },
-  { style: 'food' }
+  { style: 'food' },
+  { project: 'herbal-workshop', cover: 'media/cover-workshop.jpg' }
 ];
 
 const PROJECTS = [
