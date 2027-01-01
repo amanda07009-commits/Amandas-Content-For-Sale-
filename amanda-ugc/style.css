@@ -45,7 +45,7 @@ header nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);white-spac
 .route b{display:block;font:400 clamp(28px,3.8vw,46px)/1.05 var(--title)}.route span{display:block;color:var(--soft);margin:6px 0 16px}
 
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;padding:clamp(54px,7vw,104px) var(--gut)}
-.face{aspect-ratio:1;border-radius:18px;overflow:hidden;max-width:480px;width:100%}.about h2{margin-bottom:20px}.dog{color:var(--soft)}
+.face{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:480px;width:100%}.face div{aspect-ratio:1;border-radius:14px;overflow:hidden}.face div:first-child{grid-column:1/-1;border-radius:18px}.about h2{margin-bottom:20px}.dog{color:var(--soft)}
 
 .brief{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start}
 .brief h2{margin-bottom:28px}fieldset{border:0;padding:0;margin:0 0 24px}legend,label{font-weight:600;padding:0}legend{margin-bottom:10px}

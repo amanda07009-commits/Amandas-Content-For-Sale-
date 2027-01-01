@@ -21,7 +21,8 @@
     <h3>${esc(s.name)}</h3><p>${esc(s.line)}</p><p class="fine">${esc(s.length)}<br>Good for: ${esc(s.best)}</p><button class="add" data-style="${s.id}"></button></article>`).join('');
   $('waygrid').innerHTML = WAYS.map(w => `<article><h3>${esc(w.name)}</h3><p>${esc(w.text)}</p><button class="add" data-way="${w.id}"></button></article>`).join('');
   $('route').innerHTML = SITE.stops.map(s => `<li><b>${esc(s.place)}</b><span>${esc(s.note)}</span><button class="add" data-stop="${esc(s.place)}"></button></li>`).join('');
-  $('face').innerHTML = pic({ src: SITE.portrait, art: 'talk', crop: '50 260 800 800', alt: SITE.portrait ? 'Amanda Marsh' : 'Illustration of a woman smiling by a window' });
+  $('face').innerHTML = [pic({ src: SITE.portrait, art: 'talk', crop: '50 260 800 800', alt: SITE.portrait ? 'Amanda Marsh' : 'Illustration of a woman smiling by a window' }),
+    SITE.couple && pic({ src: SITE.couple, alt: 'Amanda and her boyfriend at a sunset dinner' }), SITE.showDog && SITE.dog && pic({ src: SITE.dog, alt: 'Amanda’s dog on the beach' })].filter(Boolean).map(x => `<div>${x}</div>`).join('');
   if (!SITE.showDog) { $('dog').remove(); $('dogtick').hidden = true; }
 
   const message = () => {

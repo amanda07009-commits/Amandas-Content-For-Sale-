@@ -8,7 +8,8 @@
 const SITE = {
   email: 'amanda07009@gmail.com', whatsapp: '+1 856-581-3403',                 // the enquiry form uses whichever is filled in
   instagram: 'amandalynnetravels', tiktok: 'amandalynneeee',               // handles without the @
-  portrait: '',                            // e.g. 'media/me.jpg'
+  portrait: 'media/me.jpg',
+  couple: 'media/us.jpg', dog: 'media/dog.jpg',   // two smaller photos under the portrait
   showDog: true,                           // false removes every mention of the dog
   stops: [
     { place: 'Bangkok', note: 'First stop' },
