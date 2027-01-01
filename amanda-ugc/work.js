@@ -34,6 +34,13 @@ const STYLES = [
 
 /* One entry per project. The first frame is the main video; any more are shown below it.
    loop: short silent preview. voice: true tells visitors to turn their sound on. */
+/* The three videos at the top of the page: a style id or a project id, left to right. */
+const OPENING = [
+  { project: 'herbal-workshop', cover: 'media/cover-workshop.jpg' },
+  { style: 'broll' },
+  { style: 'food' }
+];
+
 const PROJECTS = [
   { id: 'cinnamor', name: 'Christmas at Cinnamor', type: 'Food', place: 'Bali', line: 'A café dressed for the season', styles: ['food', 'broll'],
     text: 'Cinnamor in Umalas, filmed for Christmas: the tree, the pastry counter and everything worth ordering.',

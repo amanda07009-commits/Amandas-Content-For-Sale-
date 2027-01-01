@@ -15,7 +15,8 @@
   const chip = (group, id, text, on) => `<button type="button" class="chip" data-${group}="${esc(id)}" aria-pressed="${on}">${esc(text)}</button>`;
 
   const cover = s => s.cover ? `<img src="${esc(s.cover)}" alt="" style="object-position:${esc(s.focus || 'center')}">` : pic(s);
-  $('trio').innerHTML = ['tour', 'broll', 'food'].map(id => `<button class="reel film" data-play="${id}" aria-label="Play: ${esc(styleOf(id).name)}">${cover(styleOf(id))}</button>`).join('');
+  $('trio').innerHTML = OPENING.map(o => { const p = PROJECTS.find(p => p.id === o.project), s = p ? { name: p.name, ...p.frames[0] } : styleOf(o.style);
+    return `<button class="reel film" ${p ? `data-project="${p.id}"` : `data-play="${s.id}"`} aria-label="Play: ${esc(s.name)}">${cover({ ...s, ...(o.cover && { cover: o.cover }) })}</button>`; }).join('');
   $('stylegrid').innerHTML = STYLES.map(s => `<article><button class="reel film" data-play="${s.id}" aria-label="Play: ${esc(s.name)}">${cover(s)}</button>
     <h3>${esc(s.name)}</h3><p>${esc(s.line)}</p><p class="fine">${esc(s.length)}<br>Good for: ${esc(s.best)}</p><button class="add" data-style="${s.id}"></button></article>`).join('');
   $('waygrid').innerHTML = WAYS.map(w => `<article><h3>${esc(w.name)}</h3><p>${esc(w.text)}</p><button class="add" data-way="${w.id}"></button></article>`).join('');
@@ -77,7 +78,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset, inForm = b.classList.contains('chip');
     if (d.play) return open(STYLES, STYLES.findIndex(s => s.id === d.play));
-    if (d.frame) { const all = PROJECTS.flatMap(p => p.frames.map(f => ({ ...f, project: p }))); return open(all, all.findIndex(f => f.project.id === location.hash.slice(1)) + +d.frame); }
+    if (d.frame || d.project) { const all = PROJECTS.flatMap(p => p.frames.map(f => ({ ...f, project: p }))); return open(all, all.findIndex(f => f.project.id === (d.project || location.hash.slice(1))) + +(d.frame || 0)); }
     if (d.style) pick.styles = pick.styles.includes(d.style) ? pick.styles.filter(x => x !== d.style) : [...pick.styles, d.style];
     else if (d.way) pick.way = pick.way === d.way ? '' : d.way;
     else if (d.stop) pick.stop = pick.stop === d.stop ? '' : d.stop;
