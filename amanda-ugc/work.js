@@ -26,7 +26,7 @@ const STYLES = [
   { id: 'food', name: 'Food close-ups', length: '10 to 20 sec', line: 'Steam, sauce and the first bite, cut quickly and kept close.', best: 'Restaurants, cafés, food brands',
     src: 'media/amoy.mp4', loop: 'media/amoy-loop.mp4', poster: 'media/amoy.jpg', cover: 'media/cover-food.jpg' },
   { id: 'talk', name: 'Honest review', length: '30 sec to 2 min', line: 'I try it and tell you what I really think, in a voiceover or to camera.', best: 'Restaurants, products, apps, new openings',
-    voice: true, src: 'media/amoy-review.mp4', loop: 'media/amoy-review-loop.mp4', poster: 'media/amoy-review.jpg', cover: 'media/cover-review.jpg', focus: '50% 15%' },
+    voice: true, src: 'media/amoy-review.mp4', loop: 'media/amoy-review-loop.mp4', poster: 'media/amoy-review.jpg', cover: 'media/cover-review.jpg', focus: '50% 35%' },
   { id: 'day', name: 'Come with me', length: '30 to 90 sec', line: 'The whole experience from start to finish, as if you came along.', best: 'Experiences, food, travel apps',
     voice: true, src: 'media/sunrise-hike.mp4', loop: 'media/sunrise-hike-loop.mp4', poster: 'media/sunrise-hike.jpg', cover: 'media/sunrise-hike.jpg', focus: '50% 70%' },
   { id: 'broll', name: 'Quiet b-roll', length: '5 to 15 sec clips', line: 'Calm, unspoken footage your team can caption and reuse.', best: 'Any brand, for ads, websites and posts',
