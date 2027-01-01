@@ -33,12 +33,12 @@ const STYLES = [
 ];
 
 /* One entry per project. The first frame is the main video; any more are shown below it.
-   loop: short silent preview. voice: true tells visitors to turn their sound on. */
+   loop: short silent preview. cover: a still photo shown instead of the preview. voice: true tells visitors to turn their sound on. */
 /* The three videos at the top of the page: a style id or a project id, left to right. */
 const OPENING = [
   { style: 'broll' },
   { style: 'food' },
-  { project: 'herbal-workshop', cover: 'media/cover-workshop.jpg' }
+  { project: 'herbal-workshop' }
 ];
 
 const PROJECTS = [
@@ -59,7 +59,7 @@ const PROJECTS = [
     frames: [{ src: 'media/ubud-villa.mp4', loop: 'media/ubud-villa-loop.mp4', poster: 'media/ubud-villa.jpg', shape: 'reel', alt: 'Bedroom with a stone arch behind the bed' }] },
   { id: 'herbal-workshop', name: 'Herbal workshop', type: 'Experiences', place: 'Ubud', line: 'A class, start to finish', styles: ['day', 'talk'], voice: true,
     text: 'A hands-on herbal class in Ubud, from fresh ingredients to the finished products.',
-    frames: [{ src: 'media/herbal-workshop.mp4', loop: 'media/herbal-workshop-loop.mp4', poster: 'media/herbal-workshop.jpg', shape: 'reel', alt: 'A herbal treatment during the class' }] },
+    frames: [{ src: 'media/herbal-workshop.mp4', loop: 'media/herbal-workshop-loop.mp4', poster: 'media/herbal-workshop.jpg', cover: 'media/cover-workshop.jpg', shape: 'reel', alt: 'A herbal treatment during the class' }] },
   { id: 'waterfall-hike', name: 'Waterfall hike', type: 'Experiences', place: 'Bali', line: 'The trail and the payoff', styles: ['day', 'talk'], voice: true,
     text: 'The drive, the river crossings and the falls at the end, told as one story.',
     frames: [{ src: 'media/waterfall-hike.mp4', loop: 'media/waterfall-hike-loop.mp4', poster: 'media/waterfall-hike.jpg', shape: 'reel', alt: 'Tall waterfalls in the jungle' }] },
