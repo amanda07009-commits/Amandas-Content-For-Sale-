@@ -30,7 +30,7 @@
       (name || biz) ? `I’m ${[name, biz].filter(Boolean).join(name && biz ? ' from ' : '')}.` : '',
       pick.styles.length ? `I like these styles: ${pick.styles.map(id => styleOf(id).name).join(', ')}.` : 'I saw your portfolio and would like to talk about content.',
       way ? `How we’d like to work: ${way.name}.` : '', pick.stop ? `We’re in or near ${pick.stop}.` : '',
-      $('f-dog').checked ? 'We’re dog-friendly.' : '', more && '\n' + more].filter((l, i) => l || i === 1).join('\n');
+      $('f-couple').checked ? 'We’d like couples content.' : '', $('f-dog').checked ? 'We’re dog-friendly.' : '', more && '\n' + more].filter((l, i) => l || i === 1).join('\n');
   };
   const draw = () => {
     const has = id => pick.styles.includes(id);
@@ -119,7 +119,7 @@
   $('stand').textContent = [[...STYLES, ...PROJECTS.flatMap(p => p.frames)].some(f => !f.src) && 'Preview: the drawings are holding the place of videos still to come.', !SITE.email && !SITE.whatsapp && 'Send buttons appear once an email or WhatsApp number is added.'].filter(Boolean).join(' ');
 
   const fields = ['f-name', 'f-biz', 'f-more'], hot = window.claude?.hot;
-  const save = () => hot?.snapshot?.(() => ({ pick, v: fields.map(i => $(i).value), dog: $('f-dog').checked }));
-  const start = d => { if (d?.pick) { Object.assign(pick, d.pick); fields.forEach((i, n) => { $(i).value = d.v?.[n] || ''; }); $('f-dog').checked = !!d.dog; } draw(); route(true); addEventListener('hashchange', route); };
+  const save = () => hot?.snapshot?.(() => ({ pick, v: fields.map(i => $(i).value), dog: $('f-dog').checked, couple: $('f-couple').checked }));
+  const start = d => { if (d?.pick) { Object.assign(pick, d.pick); fields.forEach((i, n) => { $(i).value = d.v?.[n] || ''; }); $('f-dog').checked = !!d.dog; $('f-couple').checked = !!d.couple; } draw(); route(true); addEventListener('hashchange', route); };
   hot?.ready ? hot.ready(start) : start(hot?.data);
 }
