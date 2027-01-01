@@ -30,7 +30,7 @@ const STYLES = [
   { id: 'talk', name: 'Honest review', length: '30 sec to 2 min', line: 'I try it and tell you what I really think, in a voiceover or to camera.', best: 'Restaurants, products, apps, new openings',
     voice: true, src: 'media/amoy-review.mp4', loop: 'media/amoy-review-loop.mp4', poster: 'media/amoy-review.jpg', cover: 'media/cover-review.jpg', focus: '50% 35%' },
   { id: 'tour', name: 'Walk-through tour', length: '30 to 60 sec', line: 'A full look around, from the front door to the best spot, in the order a visitor would find it.', best: 'Villas, restaurants, spas, shops',
-    voice: true, src: 'media/ginas-tour.mp4', loop: 'media/ginas-tour-loop.mp4', poster: 'media/ginas-tour.jpg', cover: 'media/cover-pool.jpg', focus: '50% 65%' }
+    voice: true, src: 'media/ginas-tour.mp4', loop: 'media/ginas-tour-loop.mp4', poster: 'media/ginas-tour.jpg', cover: 'media/cover-bedroom.jpg' }
 ];
 
 /* One entry per project. The first frame is the main video; any more are shown below it.
