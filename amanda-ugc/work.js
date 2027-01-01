@@ -6,14 +6,14 @@
    art, crop and hook only draw the stand-in and are ignored once src is set. */
 
 const SITE = {
-  email: '', whatsapp: '',                 // the enquiry form uses whichever is filled in
-  instagram: '', tiktok: '',               // handles without the @
+  email: 'amanda07009@gmail.com', whatsapp: '+1 856-581-3403',                 // the enquiry form uses whichever is filled in
+  instagram: 'amandalynnetravels', tiktok: 'amandalynneeee',               // handles without the @
   portrait: '',                            // e.g. 'media/me.jpg'
   showDog: true,                           // false removes every mention of the dog
   stops: [
-    { place: 'Bali', note: 'Here now' },
+    { place: 'Bangkok', note: 'First stop' },
     { place: 'Chiang Mai', note: 'Up next' },
-    { place: 'Koh Lanta', note: 'After that' }
+    { place: 'Koh Tao', note: 'After that' }
   ]
 };
 

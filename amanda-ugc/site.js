@@ -50,7 +50,7 @@
     const m = message(); $('message').textContent = m; $('status').textContent = '';
     const wa = SITE.whatsapp.replace(/\D/g, '');
     $('send').innerHTML = [SITE.email && `<a class="btn" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent('Content for ' + ($('f-biz').value.trim() || 'our place'))}&body=${encodeURIComponent(m)}">Send by email</a>`,
-      wa && `<a class="btn" href="https://wa.me/${wa}?text=${encodeURIComponent(m)}">Send on WhatsApp</a>`, `<button type="button" class="btn line" id="copy">Copy message</button>`].filter(Boolean).join('');
+      wa && `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(m)}">Send on WhatsApp</a>`, `<button type="button" class="btn line" id="copy">Copy message</button>`, (SITE.email || wa) && `<p class="fine">Or reach me directly: ${[SITE.email, SITE.whatsapp && 'WhatsApp ' + SITE.whatsapp].filter(Boolean).map(esc).join(', ')}</p>`].filter(Boolean).join('');
   };
   let nearForm = false;
   const tray = () => {
@@ -114,7 +114,7 @@
   const play = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !calm ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .4 });
   const watch = () => { play.disconnect(); document.querySelectorAll('main video').forEach(m => play.observe(m)); };
 
-  const socials = [SITE.instagram && `<a href="https://instagram.com/${encodeURIComponent(SITE.instagram)}">Instagram</a>`, SITE.tiktok && `<a href="https://tiktok.com/@${encodeURIComponent(SITE.tiktok)}">TikTok</a>`].filter(Boolean);
+  const socials = [SITE.instagram && `<a target="_blank" rel="noopener" href="https://instagram.com/${encodeURIComponent(SITE.instagram)}">Instagram</a>`, SITE.tiktok && `<a target="_blank" rel="noopener" href="https://www.tiktok.com/@${encodeURIComponent(SITE.tiktok)}">TikTok</a>`].filter(Boolean);
   $('social').innerHTML = socials.join('');
   $('stand').textContent = [[...STYLES, ...PROJECTS.flatMap(p => p.frames)].some(f => !f.src) && 'Preview: the drawings are holding the place of videos still to come.', !SITE.email && !SITE.whatsapp && 'Send buttons appear once an email or WhatsApp number is added.'].filter(Boolean).join(' ');
 
