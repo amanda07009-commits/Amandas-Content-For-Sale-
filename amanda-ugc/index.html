@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amanda Marsh UGC</title>
+<meta name="claude:search" content="A UGC creator portfolio for brands such as villas, restaurants and travel companies. A visitor browses six short-video styles, opens past projects, picks the styles they like and builds a message saying how they want to work together. White, blush and plum, with illustrated vertical frames standing in for videos.">
+<meta name="description" content="Amanda Marsh makes short videos and photos for stays, restaurants and travel brands in Southeast Asia. See the work and get in touch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#styles">Skip to the work</a>
+<div id="sprite"></div>
+
+<header>
+  <a class="name" href="#top">Amanda Marsh</a>
+  <nav aria-label="Main"><a href="#styles">Videos</a><a href="#projects">Projects</a><a href="#about">About</a><a class="btn" href="#brief">Work with me</a></nav>
+</header>
+
+<main id="home">
+  <section class="hero" id="top">
+    <div class="say">
+      <h1>Amanda Marsh</h1>
+      <p class="lead">UGC creator for the places people travel to: stays, restaurants and experiences.</p>
+      <p>I film short vertical videos and photos that brands post as their own. I’m travelling through Southeast Asia, so I can come to you.</p>
+      <p class="acts"><a class="btn" href="#styles">Watch the videos</a><a class="txt" href="#brief">Work with me</a></p>
+      <p class="proof"><b>75K views</b> on a recent Instagram video, with lots of saves and shares</p>
+    </div>
+    <div class="trio" id="trio"></div>
+  </section>
+
+  <section class="band" id="styles">
+    <div class="head"><h2>Six ways I can film your place</h2><p>Press play on any of them. Add the ones you like and they’ll be waiting in your message to me.</p></div>
+    <div class="styles" id="stylegrid"></div>
+  </section>
+
+  <section class="band tint" id="projects">
+    <div class="head"><h2>Recent projects</h2><div class="chips" id="filter" role="group" aria-label="Filter projects"></div></div>
+    <div class="projects" id="projectgrid"></div>
+  </section>
+
+  <section class="band" id="ways">
+    <div class="head"><h2>How we could work together</h2><p>Choose the closest fit. We can shape the details from there.</p></div>
+    <div class="ways" id="waygrid"></div>
+  </section>
+
+  <section class="band tint" id="where">
+    <div class="head"><h2>Where I’ll be</h2><p>On this route? Pick your stop and I’ll plan a shoot while I’m in town.</p></div>
+    <ol class="route" id="route"></ol>
+  </section>
+
+  <section class="about" id="about">
+    <div class="face" id="face"></div>
+    <div>
+      <h2>A little about me</h2>
+      <p>I’m Amanda. I’m spending eight months in Southeast Asia, filming for the places I stay, eat and explore along the way.</p>
+      <p>I look for the details a guest would text home about, then turn them into videos that feel like a friend’s recommendation.</p>
+      <p class="dog" id="dog">I travel with my dog. If your place is dog-friendly, that can be part of the story. If it isn’t, I come to the shoot without.</p>
+      <a class="txt" href="#brief">Tell me about your place</a>
+    </div>
+  </section>
+</main>
+
+<main id="project" hidden></main>
+
+<section class="band brief" id="brief">
+  <form id="form">
+    <h2>Tell me what you have in mind</h2>
+    <fieldset><legend>Video styles you like</legend><div class="chips" id="fstyles"></div></fieldset>
+    <fieldset><legend>How you’d like to work</legend><div class="chips" id="fways"></div></fieldset>
+    <fieldset><legend>Where you are</legend><div class="chips" id="fstops"></div></fieldset>
+    <div class="two"><label>Your name<input id="f-name" autocomplete="name"></label><label>Business name<input id="f-biz" autocomplete="organization"></label></div>
+    <label>Anything else<textarea id="f-more" rows="3" placeholder="Dates, number of videos, what you want people to notice"></textarea></label>
+    <label class="tick" id="dogtick"><input type="checkbox" id="f-dog"> We’re dog-friendly</label>
+  </form>
+  <div class="note">
+    <h3>Your message</h3>
+    <pre id="message"></pre>
+    <div id="send"></div>
+    <p id="status" role="status"></p>
+  </div>
+</section>
+
+<footer><span class="name">Amanda Marsh</span><nav id="social" aria-label="Social"></nav><small id="stand"></small></footer>
+
+<div id="tray" hidden><span id="traytext"></span><a class="btn" href="#brief">Continue</a></div>
+
+<dialog id="viewer" aria-label="Viewer">
+  <button id="close">Close</button>
+  <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure id="stage"></figure>
+  <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="cap"></div>
+</dialog>
+
+<script src="work.js"></script>
+<script src="art.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
