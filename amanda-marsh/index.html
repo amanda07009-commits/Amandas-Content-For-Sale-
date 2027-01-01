@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amanda Marsh</title>
+<meta name="claude:search" content="A personal photo and video portfolio for a traveller working through Southeast Asia. Visitors pick a collection such as villa stays, a restaurant shoot or days around Bali, open any frame full screen, and are led on to the next one. Soft blush, white and plum with bougainvillea pink, and illustrated scenes standing in for photos.">
+<meta name="description" content="Photos and videos by Amanda Marsh: stays, food and days on the move through Southeast Asia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="sprite"></div>
+
+<header>
+  <a class="name" href="#home">Amanda Marsh</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a><a href="#places">Places</a><a href="#about">About</a><a href="#hello">Say hello</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <div id="homeview">
+    <section class="hero" id="home">
+      <div class="scene" id="heroart"></div>
+      <div class="herotext">
+        <h1>Amanda Marsh</h1>
+        <p>Photos and videos from eight months on the move through Southeast Asia.</p>
+        <a class="btn" href="#work">See the work</a>
+      </div>
+    </section>
+
+    <section class="band" id="work">
+      <div class="head">
+        <h2>Where would you like to go first?</h2>
+        <p>Open any picture and keep wandering. Each one leads to the next.</p>
+      </div>
+      <div class="grid" id="cards"></div>
+    </section>
+
+    <section class="band blush" id="places">
+      <div class="head">
+        <h2>Always on the way somewhere</h2>
+        <p>Bali is where these collections begin. New ones join as I go.</p>
+      </div>
+      <ol class="route" id="route"></ol>
+    </section>
+
+    <section class="about" id="about">
+      <a class="aboutpic" id="aboutpic"></a>
+      <div>
+        <h2>Hi, I'm Amanda</h2>
+        <div id="abouttext"></div>
+        <p id="aboutlink"></p>
+      </div>
+    </section>
+  </div>
+  <article id="story" hidden></article>
+</main>
+
+<footer class="band" id="hello">
+  <div>
+    <h2>Say hello</h2>
+    <p>If something here made you want to pack a bag, I'd love to hear from you.</p>
+    <p id="contact"></p>
+  </div>
+  <nav aria-label="Collections" id="footlinks"></nav>
+  <small id="note"></small>
+</footer>
+
+<dialog id="viewer" aria-label="Picture viewer">
+  <button id="close" aria-label="Close">Close</button>
+  <button id="prev" aria-label="Previous picture"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure id="stage"></figure>
+  <button id="next" aria-label="Next picture"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p id="cap"></p>
+</dialog>
+
+<script src="work.js"></script>
+<script src="art.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
