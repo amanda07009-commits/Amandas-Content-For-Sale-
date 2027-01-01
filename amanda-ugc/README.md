@@ -6,7 +6,8 @@ The travel site is kept separately in `../amanda-marsh`.
 - `work.js`: every video, photo, project, stop and contact detail. The only file to edit for content.
 - `media/`: real videos (MP4, vertical 1080x1920, ideally under 15 MB) and photos (JPG, about 2000px).
 - `art.js`: drawings standing in until every clip has a `src`.
+- Each video has three files: the full clip, a 5-second silent `-loop.mp4` preview and a `.jpg` cover. Clips with third-party music are exported silent.
 - `SITE.showDog: false` removes every mention of the dog.
 
-Galleries are laid out for five frames: one vertical, one tall, one wide, then two more.
+Each project opens with one vertical video; extra photos or clips in `frames` appear below it.
 To host it, publish the `amanda-ugc` folder as the site's root.

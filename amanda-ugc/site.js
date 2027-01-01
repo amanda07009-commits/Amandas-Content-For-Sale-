@@ -6,7 +6,7 @@
   const styleOf = id => STYLES.find(s => s.id === id);
   const label = f => f.alt || f.name;
 
-  const pic = (f, big) => isVideo(f.src) ? `<video src="${esc(f.src)}" aria-label="${esc(label(f))}" ${f.poster ? `poster="${esc(f.poster)}"` : ''} playsinline ${big ? 'controls autoplay' : 'muted loop preload="metadata"'}></video>`
+  const pic = (f, big) => isVideo(f.src) ? `<video src="${esc(big ? f.src : f.loop || f.src)}" aria-label="${esc(label(f))}" ${f.poster ? `poster="${esc(f.poster)}"` : ''} playsinline ${big ? 'controls autoplay' : `muted loop preload="${f.poster ? 'none' : 'metadata'}"`}></video>`
     : f.src ? `<img src="${esc(f.src)}" alt="${esc(label(f))}" ${big ? '' : 'loading="lazy"'}>`
     : `<svg viewBox="${f.crop}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label(f))}"><use href="#art-${f.art}"/></svg>${f.hook ? `<span class="hook">${esc(f.hook)}</span>` : ''}`;
 
@@ -41,7 +41,7 @@
     $('fways').innerHTML = WAYS.map(w => chip('way', w.id, w.name, pick.way === w.id)).join('');
     $('fstops').innerHTML = [...SITE.stops.map(s => s.place), 'Somewhere else'].map(p => chip('stop', p, p, pick.stop === p)).join('');
     $('filter').innerHTML = ['All', ...new Set(PROJECTS.map(p => p.type))].map(t => chip('filter', t, t, pick.filter === t)).join('');
-    $('projectgrid').innerHTML = PROJECTS.filter(p => pick.filter === 'All' || p.type === pick.filter).map(p => `<a href="#${p.id}"><div class="pair"><div>${pic(p.frames[0])}</div><div>${pic(p.frames[1])}</div></div><h3>${esc(p.name)}</h3><p>${esc(p.type)} in ${esc(p.place)}. ${esc(p.line)}.</p><span class="txt">See the project</span></a>`).join('');
+    $('projectgrid').innerHTML = PROJECTS.filter(p => pick.filter === 'All' || p.type === pick.filter).map(p => `<a href="#${p.id}"><div class="reel film">${pic(p.frames[0])}</div><h3>${esc(p.name)}</h3><p>${esc(p.type)} in ${esc(p.place)}. ${esc(p.line)}.</p><span class="txt">See the project</span></a>`).join('');
     write(); tray(); watch();
   };
   const write = () => {
@@ -60,9 +60,9 @@
   /* viewer */
   const v = $('viewer'); let list = [], at = 0;
   const show = n => {
-    at = (n + list.length) % list.length; const f = list[at], s = f.length && f;
+    at = (n + list.length) % list.length; const f = list[at], p = f.project, s = p ? styleOf(p.styles[0]) : f;
     $('stage').className = 'v-' + (f.shape || 'reel'); $('stage').innerHTML = `<div>${pic(f, true)}</div>`;
-    $('cap').innerHTML = s ? `<p><b>${esc(s.name)}</b><br>${esc(s.line)}</p><button class="btn" data-style="${s.id}">${pick.styles.includes(s.id) ? 'Added to your message' : 'I like this style'}</button>` : `<p>${esc(f.alt)} (${at + 1} of ${list.length})</p>`;
+    $('cap').innerHTML = `<p><b>${esc((p || s).name)}</b><br>${esc(p ? p.line + (p.voice ? '. Turn your sound on.' : '.') : s.line)}</p><button class="btn" data-style="${s.id}">${pick.styles.includes(s.id) ? 'Added to your message' : p ? 'Add “' + esc(s.name) + '” to my message' : 'I like this style'}</button>`;
   };
   const open = (l, n) => { list = l; show(n); v.showModal(); };
   $('prev').onclick = () => show(at - 1); $('next').onclick = () => show(at + 1); $('close').onclick = () => v.close();
@@ -76,7 +76,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset, inForm = b.classList.contains('chip');
     if (d.play) return open(STYLES, STYLES.findIndex(s => s.id === d.play));
-    if (d.frame) return open(PROJECTS.find(p => p.id === location.hash.slice(1)).frames, +d.frame);
+    if (d.frame) { const all = PROJECTS.flatMap(p => p.frames.map(f => ({ ...f, project: p }))); return open(all, all.findIndex(f => f.project.id === location.hash.slice(1)) + +d.frame); }
     if (d.style) pick.styles = pick.styles.includes(d.style) ? pick.styles.filter(x => x !== d.style) : [...pick.styles, d.style];
     else if (d.way) pick.way = pick.way === d.way ? '' : d.way;
     else if (d.stop) pick.stop = pick.stop === d.stop ? '' : d.stop;
@@ -93,11 +93,11 @@
   /* project pages */
   const project = p => {
     const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
-    $('project').innerHTML = `<div class="band top"><a class="txt" href="#projects">All projects</a><h1>${esc(p.name)}</h1><p class="lead">${esc(p.text)}</p><p class="fine">${esc(p.type)} in ${esc(p.place)}</p></div>
-      <div class="frames">${p.frames.map((f, n) => `<button class="${f.shape}${f.shape === 'reel' ? ' film' : ''}" data-frame="${n}" aria-label="Open: ${esc(f.alt)}">${pic(f)}</button>`).join('')}</div>
-      <div class="band like"><h2>Want something like this?</h2><p>These are the styles that suit it. Add what you like and send me a note.</p>
-      <div class="minis">${p.styles.map(id => `<article><button class="reel film" data-play="${id}" aria-label="Play: ${esc(styleOf(id).name)}">${pic(styleOf(id))}</button><div><h3>${esc(styleOf(id).name)}</h3><p>${esc(styleOf(id).line)}</p><button class="add" data-style="${id}"></button></div></article>`).join('')}</div>
-      <p class="acts"><a class="btn" href="#brief">Work with me</a><a class="txt" href="#${next.id}">Next project: ${esc(next.name)}</a></p></div>`;
+    const [main, ...more] = p.frames, shot = (f, n) => `<button class="${f.shape}${isVideo(f.src) ? ' film' : ''}" data-frame="${n}" aria-label="${isVideo(f.src) ? 'Play' : 'Open'}: ${esc(f.alt)}">${pic(f)}</button>`;
+    $('project').innerHTML = `<div class="one band">${shot(main, 0)}<div><a class="txt" href="#projects">All projects</a><h1>${esc(p.name)}</h1><p class="lead">${esc(p.text)}</p><p class="fine">${esc(p.type)} in ${esc(p.place)}${p.voice ? '. Has a voiceover, so turn your sound on.' : ''}</p>
+      <h2>Want something like this?</h2><div class="minis">${p.styles.map(id => `<div><h3>${esc(styleOf(id).name)}</h3><p>${esc(styleOf(id).line)}</p><button class="add" data-style="${id}"></button></div>`).join('')}</div>
+      <p class="acts"><a class="btn" href="#brief">Work with me</a><a class="txt" href="#${next.id}">Next project: ${esc(next.name)}</a></p></div></div>
+      ${more.length ? `<div class="more">${more.map((f, n) => shot(f, n + 1)).join('')}</div>` : ''}`;
   };
   const route = first => {
     const id = location.hash.slice(1), p = PROJECTS.find(p => p.id === id);
@@ -114,7 +114,7 @@
 
   const socials = [SITE.instagram && `<a href="https://instagram.com/${encodeURIComponent(SITE.instagram)}">Instagram</a>`, SITE.tiktok && `<a href="https://tiktok.com/@${encodeURIComponent(SITE.tiktok)}">TikTok</a>`].filter(Boolean);
   $('social').innerHTML = socials.join('');
-  $('stand').textContent = [[...STYLES, ...PROJECTS.flatMap(p => p.frames)].some(f => !f.src) && 'Preview: drawings are holding the place of real videos and photos.', !SITE.email && !SITE.whatsapp && 'Send buttons appear once an email or WhatsApp number is added.'].filter(Boolean).join(' ');
+  $('stand').textContent = [[...STYLES, ...PROJECTS.flatMap(p => p.frames)].some(f => !f.src) && 'Preview: the drawings are holding the place of videos still to come.', !SITE.email && !SITE.whatsapp && 'Send buttons appear once an email or WhatsApp number is added.'].filter(Boolean).join(' ');
 
   const fields = ['f-name', 'f-biz', 'f-more'], hot = window.claude?.hot;
   const save = () => hot?.snapshot?.(() => ({ pick, v: fields.map(i => $(i).value), dog: $('f-dog').checked }));

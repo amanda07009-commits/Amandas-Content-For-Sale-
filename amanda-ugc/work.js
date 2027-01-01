@@ -28,37 +28,36 @@ const STYLES = [
   { id: 'day', name: 'Day in the life', length: '30 to 60 sec', line: 'Your place as part of a real day, from morning to night.', best: 'Experiences, tours, longer stays',
     hook: 'A day here, start to finish', art: 'fields', crop: '560 0 506 900' },
   { id: 'broll', name: 'Quiet b-roll', length: '5 to 15 sec clips', line: 'Calm, unspoken footage your team can caption and reuse.', best: 'Websites, ads, booking pages',
-    hook: '', art: 'beach', crop: '480 0 506 900' }
+    src: 'media/pool-villa.mp4', loop: 'media/quiet-broll-loop.mp4', poster: 'media/quiet-broll.jpg' }
 ];
 
+/* One entry per project. The first frame is the main video; any more are shown below it.
+   loop: short silent preview. voice: true tells visitors to turn their sound on. */
 const PROJECTS = [
-  { id: 'amoy', name: 'Amoy Chinese restaurant', type: 'Food', place: 'Bali', line: 'Content shoot', styles: ['food', 'pov'],
-    text: 'A content shoot around the table: the dishes up close, the steam, and the moment everyone reaches in.',
-    frames: [
-      { art: 'amoy', crop: '60 0 506 900', shape: 'reel', alt: 'Dumplings, straight from the steamer' },
-      { art: 'amoy', crop: '600 60 440 550', shape: 'tall', alt: 'A bowl of noodles' },
-      { art: 'amoy', crop: '0 50 1200 800', shape: 'wide', alt: 'The whole table from above' },
-      { art: 'amoy', crop: '340 450 420 420', shape: 'square', alt: 'Tea, poured' },
-      { art: 'amoy', crop: '720 480 400 400', shape: 'square', alt: 'Greens and dipping sauce' }
-    ] },
-  { id: 'villas', name: 'Villa stays', type: 'Stays', place: 'Bali', line: 'Room, pool and garden', styles: ['tour', 'pov', 'broll'],
-    text: 'Stays filmed as a guest would live them, from first light in the bedroom to the last swim.',
-    frames: [
-      { art: 'room', crop: '0 0 900 1600', shape: 'reel', alt: 'Opening the doors in the morning' },
-      { art: 'villa', crop: '640 250 460 575', shape: 'tall', alt: 'Two loungers by the water' },
-      { art: 'villa', crop: '0 90 1200 800', shape: 'wide', alt: 'The pool at the end of the day' },
-      { art: 'villa', crop: '60 180 460 460', shape: 'square', alt: 'The thatched pavilion' },
-      { art: 'pov', crop: '60 300 780 780', shape: 'square', alt: 'Floating breakfast' }
-    ] },
-  { id: 'island', name: 'Days out around Bali', type: 'Experiences', place: 'Bali', line: 'Beaches, rice fields, back roads', styles: ['day', 'broll', 'talk'],
-    text: 'Location work: the setting around a place, filmed so people can picture their own trip.',
-    frames: [
-      { art: 'fields', crop: '560 0 506 900', shape: 'reel', alt: 'The road through the rice fields' },
-      { art: 'beach', crop: '100 100 560 700', shape: 'tall', alt: 'Shoreline from above' },
-      { art: 'fields', crop: '0 50 1200 800', shape: 'wide', alt: 'Rice terraces below the volcano' },
-      { art: 'beach', crop: '620 100 560 560', shape: 'square', alt: 'Umbrella and towel' },
-      { art: 'fields', crop: '180 60 560 560', shape: 'square', alt: 'The volcano in the morning' }
-    ] }
+  { id: 'cinnamor', name: 'Christmas at Cinnamor', type: 'Food', place: 'Bali', line: 'A café dressed for the season', styles: ['food', 'broll'],
+    text: 'Cinnamor in Umalas, filmed for Christmas: the tree, the pastry counter and everything worth ordering.',
+    frames: [{ src: 'media/cinnamor.mp4', loop: 'media/cinnamor-loop.mp4', poster: 'media/cinnamor.jpg', shape: 'reel', alt: 'Iced drinks and pastries at Cinnamor' }] },
+  { id: 'pool-villa', name: 'Pool villa', type: 'Stays', place: 'Bali', line: 'Nine seconds, corner to corner', styles: ['broll', 'tour'],
+    text: 'A fast look around a private pool villa, from the water to the kitchen.',
+    frames: [{ src: 'media/pool-villa.mp4', loop: 'media/pool-villa-loop.mp4', poster: 'media/pool-villa.jpg', shape: 'reel', alt: 'Swimming in the pool of a private villa' }] },
+  { id: 'sunrise-hike', name: 'Sunrise hike', type: 'Experiences', place: 'Bali', line: 'Up in the dark, coffee at the top', styles: ['day', 'talk'], voice: true,
+    text: 'The whole morning in about a minute: getting ready at night, the climb, and first light over the mountains.',
+    frames: [{ src: 'media/sunrise-hike.mp4', loop: 'media/sunrise-hike-loop.mp4', poster: 'media/sunrise-hike.jpg', shape: 'reel', alt: 'Sunrise over the mountains' }] },
+  { id: 'amoy', name: 'Amoy Chinese restaurant', type: 'Food', place: 'Bali', line: 'Content shoot', styles: ['food', 'broll'],
+    text: 'Dish after dish from a content shoot, beginning with the lid coming off the dumplings.',
+    frames: [{ src: 'media/amoy.mp4', loop: 'media/amoy-loop.mp4', poster: 'media/amoy.jpg', shape: 'reel', alt: 'Lifting the lid on a basket of dumplings' }] },
+  { id: 'ubud-villa', name: 'New villa in Ubud', type: 'Stays', place: 'Ubud', line: 'Room by room', styles: ['tour', 'broll'],
+    text: 'A brand new villa in Ubud, shown one room at a time.',
+    frames: [{ src: 'media/ubud-villa.mp4', loop: 'media/ubud-villa-loop.mp4', poster: 'media/ubud-villa.jpg', shape: 'reel', alt: 'Bedroom with a stone arch behind the bed' }] },
+  { id: 'herbal-workshop', name: 'Herbal workshop', type: 'Experiences', place: 'Ubud', line: 'A class, start to finish', styles: ['day', 'talk'], voice: true,
+    text: 'A hands-on herbal class in Ubud, from fresh ingredients to the finished products.',
+    frames: [{ src: 'media/herbal-workshop.mp4', loop: 'media/herbal-workshop-loop.mp4', poster: 'media/herbal-workshop.jpg', shape: 'reel', alt: 'A herbal treatment during the class' }] },
+  { id: 'waterfall-hike', name: 'Waterfall hike', type: 'Experiences', place: 'Bali', line: 'The trail and the payoff', styles: ['day', 'talk'], voice: true,
+    text: 'The drive, the river crossings and the falls at the end, told as one story.',
+    frames: [{ src: 'media/waterfall-hike.mp4', loop: 'media/waterfall-hike-loop.mp4', poster: 'media/waterfall-hike.jpg', shape: 'reel', alt: 'Tall waterfalls in the jungle' }] },
+  { id: 'villa-tour', name: 'Full villa tour', type: 'Stays', place: 'Ubud', line: 'Talked through', styles: ['tour', 'talk'], voice: true,
+    text: 'A one-minute narrated tour: kitchen, bedroom, bathroom, storage and the view outside.',
+    frames: [{ src: 'media/villa-tour.mp4', loop: 'media/villa-tour-loop.mp4', poster: 'media/villa-tour.jpg', shape: 'reel', alt: 'A villa bathroom with a skylight' }] }
 ];
 
 const WAYS = [
