@@ -62,7 +62,7 @@
   const show = n => {
     at = (n + list.length) % list.length; const f = list[at], p = f.project, s = p ? styleOf(p.styles[0]) : f;
     $('stage').className = 'v-' + (f.shape || 'reel'); $('stage').innerHTML = `<div>${pic(f, true)}</div>`;
-    $('cap').innerHTML = `<p><b>${esc((p || s).name)}</b><br>${esc(p ? p.line + (p.voice ? '. Turn your sound on.' : '.') : s.line)}</p><button class="btn" data-style="${s.id}">${pick.styles.includes(s.id) ? 'Added to your message' : p ? 'Add “' + esc(s.name) + '” to my message' : 'I like this style'}</button>`;
+    $('cap').innerHTML = `<p><b>${esc((p || s).name)}</b><br>${esc(p ? p.line + (p.voice ? '. Turn your sound on.' : '.') : s.line + (s.voice ? ' Turn your sound on.' : ''))}</p><button class="btn" data-style="${s.id}">${pick.styles.includes(s.id) ? 'Added to your message' : p ? 'Add “' + esc(s.name) + '” to my message' : 'I like this style'}</button>`;
   };
   const open = (l, n) => { list = l; show(n); v.showModal(); };
   $('prev').onclick = () => show(at - 1); $('next').onclick = () => show(at + 1); $('close').onclick = () => v.close();
