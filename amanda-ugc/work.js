@@ -27,7 +27,7 @@ const STYLES = [
   { id: 'talk', name: 'Talking to camera', length: '20 to 45 sec', line: 'An honest first impression, said the way I’d tell a friend.', best: 'Products, apps, any new opening',
     hook: 'Three things I didn’t expect', art: 'talk', crop: '0 0 900 1600' },
   { id: 'day', name: 'Day in the life', length: '30 to 60 sec', line: 'Your place as part of a real day, from morning to night.', best: 'Experiences, tours, longer stays',
-    hook: 'A day here, start to finish', art: 'fields', crop: '560 0 506 900' },
+    voice: true, src: 'media/sunrise-hike.mp4', loop: 'media/sunrise-hike-loop.mp4', poster: 'media/sunrise-hike.jpg', cover: 'media/sunrise-hike.jpg', focus: '50% 70%' },
   { id: 'broll', name: 'Quiet b-roll', length: '5 to 15 sec clips', line: 'Calm, unspoken footage your team can caption and reuse.', best: 'Websites, ads, booking pages',
     src: 'media/pool-villa.mp4', loop: 'media/quiet-broll-loop.mp4', poster: 'media/quiet-broll.jpg', cover: 'media/cover-broll.jpg' }
 ];
