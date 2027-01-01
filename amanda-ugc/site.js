@@ -15,7 +15,7 @@
   const chip = (group, id, text, on) => `<button type="button" class="chip" data-${group}="${esc(id)}" aria-pressed="${on}">${esc(text)}</button>`;
 
   $('trio').innerHTML = ['tour', 'pov', 'food'].map(id => `<button class="reel" data-play="${id}" aria-label="Play: ${esc(styleOf(id).name)}">${pic(styleOf(id))}</button>`).join('');
-  $('stylegrid').innerHTML = STYLES.map(s => `<article><button class="reel film" data-play="${s.id}" aria-label="Play: ${esc(s.name)}">${pic(s)}</button>
+  $('stylegrid').innerHTML = STYLES.map(s => `<article><button class="reel film" data-play="${s.id}" aria-label="Play: ${esc(s.name)}">${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" style="object-position:${esc(s.focus || 'center')}">` : pic(s)}</button>
     <h3>${esc(s.name)}</h3><p>${esc(s.line)}</p><p class="fine">${esc(s.length)}<br>Good for: ${esc(s.best)}</p><button class="add" data-style="${s.id}"></button></article>`).join('');
   $('waygrid').innerHTML = WAYS.map(w => `<article><h3>${esc(w.name)}</h3><p>${esc(w.text)}</p><button class="add" data-way="${w.id}"></button></article>`).join('');
   $('route').innerHTML = SITE.stops.map(s => `<li><b>${esc(s.place)}</b><span>${esc(s.note)}</span><button class="add" data-stop="${esc(s.place)}"></button></li>`).join('');
