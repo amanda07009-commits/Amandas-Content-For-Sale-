@@ -19,7 +19,7 @@ const SITE = {
 
 const STYLES = [
   { id: 'tour', name: 'Walk-through tour', length: '30 to 60 sec', line: 'From the front door to the best view, in the order a guest would find it.', best: 'Villas, hotels, Airbnbs',
-    voice: true, src: 'media/villa-tour.mp4', loop: 'media/villa-tour-loop.mp4', poster: 'media/villa-tour.jpg', cover: 'media/cover-tour.jpg', focus: '50% 75%' },
+    voice: true, src: 'media/villa-tour.mp4', loop: 'media/villa-tour-loop.mp4', poster: 'media/villa-tour.jpg', cover: 'media/cover-tour.jpg', focus: '50% 60%' },
   { id: 'pov', name: 'POV', length: '10 to 20 sec', line: 'Shot through a guest’s eyes, so the viewer is already there.', best: 'Stays, spas, activities',
     hook: 'POV: breakfast comes to you', art: 'pov', crop: '0 0 900 1600' },
   { id: 'food', name: 'Food close-ups', length: '10 to 20 sec', line: 'Steam, sauce and the first bite, cut quickly and kept close.', best: 'Restaurants, cafés, food brands',
@@ -29,7 +29,7 @@ const STYLES = [
   { id: 'day', name: 'Day in the life', length: '30 to 60 sec', line: 'Your place as part of a real day, from morning to night.', best: 'Experiences, tours, longer stays',
     hook: 'A day here, start to finish', art: 'fields', crop: '560 0 506 900' },
   { id: 'broll', name: 'Quiet b-roll', length: '5 to 15 sec clips', line: 'Calm, unspoken footage your team can caption and reuse.', best: 'Websites, ads, booking pages',
-    src: 'media/pool-villa.mp4', loop: 'media/quiet-broll-loop.mp4', poster: 'media/quiet-broll.jpg', cover: 'media/cover-broll.jpg', focus: '50% 75%' }
+    src: 'media/pool-villa.mp4', loop: 'media/quiet-broll-loop.mp4', poster: 'media/quiet-broll.jpg', cover: 'media/cover-broll.jpg' }
 ];
 
 /* One entry per project. The first frame is the main video; any more are shown below it.

@@ -73,7 +73,7 @@ dialog>button{background:none;border:0;min-width:48px;min-height:48px;font-weigh
 @media(max-width:760px){.hero,.about,.one{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:minmax(0,1fr)}.trio .reel{transform:none!important}.hero{padding-bottom:30px}}
 @media(max-width:600px){
   header{gap:10px}header nav{gap:14px}header nav a:not(.btn){display:none}header .btn{padding:0 16px}.name{font-size:24px}
-  .trio .reel{border-radius:12px}.trio .hook{font-size:13px;padding:4px 7px;max-width:100%;left:5%;right:5%}
+  .trio .reel{border-radius:12px}.trio .film::after{width:34px;height:34px;left:8px;bottom:8px}.trio .hook{font-size:13px;padding:4px 7px;max-width:100%;left:5%;right:5%}
   .styles{gap:38px 14px}.styles .hook{font-size:13px;padding:4px 8px}.styles .add{padding:6px 12px;font-size:15px;line-height:1.2}.styles p{font-size:16px}
   .projects{gap:30px 14px}.projects h3{font-size:24px}.projects p{font-size:16px}.one .reel{max-width:330px}.two{grid-template-columns:minmax(0,1fr)}
   .route{grid-template-columns:1fr;gap:30px}.route::before{left:9px;right:auto;top:8px;bottom:90px;border:0;border-left:2px dashed var(--pink)}.route li{padding:0 0 0 40px}
