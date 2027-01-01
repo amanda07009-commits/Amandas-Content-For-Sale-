@@ -43,7 +43,7 @@ const OPENING = [
 ];
 
 const PROJECTS = [
-  { id: 'villa-tour', name: 'Full villa tour', type: 'Stays', place: 'Ubud', line: 'Talked through', styles: ['tour'], voice: true,
+  { id: 'villa-tour', name: 'Pondok Elok full tour', type: 'Stays', place: 'Ubud', line: 'Talked through', styles: ['tour'], voice: true,
     text: 'A one-minute narrated tour: kitchen, bedroom, bathroom, storage and the view outside.',
     frames: [{ src: 'media/villa-tour.mp4', loop: 'media/villa-tour-loop.mp4', poster: 'media/villa-tour.jpg', shape: 'reel', alt: 'A villa bathroom with a skylight' }] },
   { id: 'cooking-class', name: 'Cafe Wayan cooking class', type: 'Experiences', place: 'Ubud', line: 'From raw spices to a full table', styles: ['day', 'food'], voice: true,
