@@ -20,7 +20,7 @@ const SITE = {
 
 const STYLES = [
   { id: 'tour', name: 'Walk-through tour', length: '30 to 60 sec', line: 'A full look around, from the front door to the best spot, in the order a visitor would find it.', best: 'Villas, restaurants, spas, shops',
-    voice: true, src: 'media/villa-tour.mp4', loop: 'media/villa-tour-loop.mp4', poster: 'media/villa-tour.jpg', cover: 'media/cover-tour.jpg', focus: '50% 60%' },
+    voice: true, src: 'media/ginas-tour.mp4', loop: 'media/ginas-tour-loop.mp4', poster: 'media/ginas-tour.jpg', cover: 'media/cover-door.jpg', focus: '50% 60%' },
   { id: 'pov', name: 'POV', length: '10 to 20 sec', line: 'Filmed through the viewer’s eyes, so they feel like they’re already there.', best: 'Experiences, food, stays, products',
     art: 'pov', crop: '0 0 900 1600' },
   { id: 'food', name: 'Food close-ups', length: '10 to 20 sec', line: 'Steam, sauce and the first bite, cut quickly and kept close.', best: 'Restaurants, cafés, food brands',
