@@ -72,7 +72,7 @@ const PROJECTS = [
     frames: [{ src: 'media/villa-tour.mp4', loop: 'media/villa-tour-loop.mp4', poster: 'media/villa-tour.jpg', shape: 'reel', alt: 'A villa bathroom with a skylight' }] },
   { id: 'cinnamor', name: 'Christmas at Cinnamor', type: 'Food', place: 'Bali', line: 'A café dressed for the season', styles: ['food', 'broll'],
     text: 'Cinnamor in Umalas, filmed for Christmas: the tree, the pastry counter and everything worth ordering.',
-    frames: [{ src: 'media/cinnamor.mp4', loop: 'media/cinnamor-loop.mp4', poster: 'media/cinnamor.jpg', shape: 'reel', alt: 'A table of drinks and cinnamon rolls at Cinnamor' }] },
+    frames: [{ src: 'media/cinnamor.mp4', loop: 'media/cinnamor-loop.mp4', poster: 'media/cinnamor.jpg', shape: 'reel', alt: 'Iced drinks and pastries at Cinnamor' }] },
   { id: 'herbal-workshop', name: 'Nadis herbal workshop', type: 'Experiences', place: 'Ubud', line: 'A class, start to finish', styles: ['day'], voice: true,
     text: 'A hands-on herbal class in Ubud, from fresh ingredients to the finished products.',
     frames: [{ src: 'media/herbal-workshop.mp4', loop: 'media/herbal-workshop-loop.mp4', poster: 'media/herbal-workshop.jpg', cover: 'media/cover-workshop.jpg', shape: 'reel', alt: 'A herbal treatment during the class' }] },
@@ -80,6 +80,12 @@ const PROJECTS = [
     text: 'The drive, the river crossings and the falls at the end, told as one story.',
     frames: [{ src: 'media/waterfall-hike.mp4', loop: 'media/waterfall-hike-loop.mp4', poster: 'media/waterfall-hike.jpg', shape: 'reel', alt: 'Tall waterfalls in the jungle' }] }
 ];
+
+/* The order when every project is showing. Food, Stays and Experiences follow the order of PROJECTS above.
+   A project missing from this list is added to the end. */
+const ALL_ORDER = ['amoy', 'pool-villa', 'herbal-workshop', 'cinnamor',
+  'ginas-tour', 'amoy-review', 'cooking-class', 'sunrise-hike',
+  'blend', 'ubud-villa', 'villa-tour', 'waterfall-hike'];
 
 const WAYS = [
   { id: 'yours', name: 'Content for your channels', text: 'I film and edit. You get finished videos and photos to post on your own pages, website or listings.' },

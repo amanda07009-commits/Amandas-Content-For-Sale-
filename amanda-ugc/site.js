@@ -6,6 +6,7 @@
   const styleOf = id => STYLES.find(s => s.id === id);
   const label = f => f.alt || f.name;
 
+  const place = p => (ALL_ORDER.indexOf(p.id) + 1) || Infinity, everyProject = [...PROJECTS].sort((a, b) => place(a) < place(b) ? -1 : place(a) > place(b) ? 1 : 0);
   const pic = (f, big) => isVideo(f.src) ? `<video src="${esc(big ? f.src : f.loop || f.src)}" aria-label="${esc(label(f))}" ${f.poster ? `poster="${esc(f.poster)}"` : ''} playsinline ${big ? 'controls autoplay' : `muted loop preload="${f.poster ? 'none' : 'metadata'}"`}></video>`
     : f.src ? `<img src="${esc(f.src)}" alt="${esc(label(f))}" ${big ? '' : 'loading="lazy"'}>`
     : `<svg viewBox="${f.crop}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label(f))}"><use href="#art-${f.art}"/></svg>${f.hook ? `<span class="hook">${esc(f.hook)}</span>` : ''}`;
@@ -44,7 +45,7 @@
     $('fways').innerHTML = WAYS.map(w => chip('way', w.id, w.name, pick.way === w.id)).join('');
     $('fstops').innerHTML = [...SITE.stops.map(s => s.place), 'Somewhere else'].map(p => chip('stop', p, p, pick.stop === p)).join('');
     $('filter').innerHTML = ['All', ...new Set(PROJECTS.map(p => p.type))].map(t => chip('filter', t, t, pick.filter === t)).join('');
-    $('projectgrid').innerHTML = PROJECTS.filter(p => pick.filter === 'All' || p.type === pick.filter).map(p => `<a href="#${p.id}"><div class="reel film">${cover(p.frames[0])}</div><h3>${esc(p.name)}</h3><p>${esc(p.type)} in ${esc(p.place)}. ${esc(p.line)}.</p><span class="txt">See the project</span></a>`).join('');
+    $('projectgrid').innerHTML = (pick.filter === 'All' ? everyProject : PROJECTS.filter(p => p.type === pick.filter)).map(p => `<a href="#${p.id}"><div class="reel film">${cover(p.frames[0])}</div><h3>${esc(p.name)}</h3><p>${esc(p.type)} in ${esc(p.place)}. ${esc(p.line)}.</p><span class="txt">See the project</span></a>`).join('');
     write(); tray(); watch();
   };
   const write = () => {
@@ -79,7 +80,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset, inForm = b.classList.contains('chip');
     if (d.play) return open(STYLES, STYLES.findIndex(s => s.id === d.play));
-    if (d.frame || d.project) { const all = PROJECTS.flatMap(p => p.frames.map(f => ({ ...f, project: p }))); return open(all, all.findIndex(f => f.project.id === (d.project || location.hash.slice(1))) + +(d.frame || 0)); }
+    if (d.frame || d.project) { const all = everyProject.flatMap(p => p.frames.map(f => ({ ...f, project: p }))); return open(all, all.findIndex(f => f.project.id === (d.project || location.hash.slice(1))) + +(d.frame || 0)); }
     if (d.style) pick.styles = pick.styles.includes(d.style) ? pick.styles.filter(x => x !== d.style) : [...pick.styles, d.style];
     else if (d.way) pick.way = pick.way === d.way ? '' : d.way;
     else if (d.stop) pick.stop = pick.stop === d.stop ? '' : d.stop;
@@ -95,7 +96,7 @@
 
   /* project pages */
   const project = p => {
-    const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
+    const next = everyProject[(everyProject.indexOf(p) + 1) % everyProject.length];
     const [main, ...more] = p.frames, shot = (f, n) => `<button class="${f.shape}${isVideo(f.src) ? ' film' : ''}" data-frame="${n}" aria-label="${isVideo(f.src) ? 'Play' : 'Open'}: ${esc(f.alt)}">${cover(f)}</button>`;
     $('project').innerHTML = `<div class="one band">${shot(main, 0)}<div><a class="txt" href="#projects">All projects</a><h1>${esc(p.name)}</h1><p class="lead">${esc(p.text)}</p><p class="fine">${esc(p.type)} in ${esc(p.place)}${p.voice ? '. Has a voiceover, so turn your sound on.' : ''}</p>
       <h2>Want something like this?</h2><div class="minis">${p.styles.map(id => `<div><h3>${esc(styleOf(id).name)}</h3><p>${esc(styleOf(id).line)}</p><button class="add" data-style="${id}"></button></div>`).join('')}</div>
